@@ -17,25 +17,25 @@ export default function ToastContainer() {
             key={toast.id}
             className={`pointer-events-auto flex items-start gap-3 px-4 py-3.5 rounded-xl shadow-lg border backdrop-blur-md transition-all duration-300 ${
               isError
-                ? 'bg-[#2C1E16] text-[#FAF6F0] border-[#C86D51]'
+                ? 'bg-[#FAF6F0] text-[#2C1E16] border-[#C86D51]'
                 : isInfo
-                ? 'bg-[#4A3525] text-[#FAF6F0] border-[#B8860B]/40'
-                : 'bg-[#2C1E16] text-[#FAF6F0] border-[#B8860B]/50'
+                ? 'bg-[#F2EAE0] text-[#2C1E16] border-[#2C1E16]/40'
+                : 'bg-[#FAF6F0] text-[#2C1E16] border-[#2C1E16]/50'
             }`}
           >
             {isError ? (
-              <AlertCircle className="w-5 h-5 text-[#C86D51] shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-[#2C1E16] shrink-0 mt-0.5" />
             ) : isInfo ? (
-              <Info className="w-5 h-5 text-[#B8860B] shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-[#2C1E16] shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-5 h-5 text-[#B8860B] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[#2C1E16] shrink-0 mt-0.5" />
             )}
             <p className="text-sm font-medium leading-snug flex-1">
               {toast.message}
             </p>
             <button
               onClick={() => dismissToast(toast.id)}
-              className="text-[#FAF6F0]/60 hover:text-[#FAF6F0] transition-colors"
+              className="text-[#2C1E16]/60 hover:text-[#2C1E16] transition-colors"
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" />

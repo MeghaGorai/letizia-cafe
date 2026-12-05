@@ -1,5 +1,3 @@
-export const TAX_RATE = 0.05;
-
 export function formatCurrency(amount) {
   const num = Number(amount) || 0;
   return new Intl.NumberFormat('en-IN', {
@@ -27,18 +25,6 @@ export function getTomorrowISO() {
   return `${year}-${month}-${day}`;
 }
 
-export function formatTimeShort(isoString) {
-  if (!isoString) return '';
-  try {
-    return new Date(isoString).toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  } catch {
-    return '';
-  }
-}
-
 export function formatDateReadable(dateStr) {
   if (!dateStr) return '';
   try {
@@ -52,17 +38,6 @@ export function formatDateReadable(dateStr) {
   } catch {
     return dateStr;
   }
-}
-
-export function generateOrderId(existingOrders = []) {
-  const nums = existingOrders
-    .map((o) => {
-      const match = String(o.id).match(/^LL-(\d+)$/);
-      return match ? parseInt(match[1], 10) : 1040;
-    })
-    .filter((n) => !Number.isNaN(n));
-  const next = nums.length > 0 ? Math.max(...nums) + 1 : 1043;
-  return `LL-${next}`;
 }
 
 export function generateReservationId(existingReservations = []) {

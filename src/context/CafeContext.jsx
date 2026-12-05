@@ -1,24 +1,22 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import {
   INITIAL_MENU_ITEMS,
-  INITIAL_ORDERS,
   INITIAL_RESERVATIONS,
   SEATING_ZONES,
 } from '../data/seedData'
-import {
-  TAX_RATE,
-  generateOrderId,
-  generateReservationId,
-} from '../utils/formatters';
+import { generateReservationId } from '../utils/formatters';
 
 const CafeContext = createContext(null);
 
 const STORAGE_KEYS = {
-  MENU: 'la_letizia_menu_v6',
-  ORDERS: 'la_letizia_orders_v5',
+  MENU: 'la_letizia_menu_v10',
   RESERVATIONS: 'la_letizia_reservations_v5',
-  CART: 'la_letizia_cart_v5',
 };
+
+const LEGACY_ORDERING_STORAGE_KEYS = [
+  'la_letizia_orders_v5',
+  'la_letizia_cart_v5',
+];
 
 function readStorage(key, fallback) {
   try {
@@ -42,21 +40,24 @@ export function CafeProvider({ children }) {
   const [menuItems, setMenuItems] = useState(() =>
     readStorage(STORAGE_KEYS.MENU, INITIAL_MENU_ITEMS)
   );
-  const [orders, setOrders] = useState(() =>
-    readStorage(STORAGE_KEYS.ORDERS, INITIAL_ORDERS)
-  );
   const [reservations, setReservations] = useState(() =>
     readStorage(STORAGE_KEYS.RESERVATIONS, INITIAL_RESERVATIONS)
   );
-  const [cart, setCart] = useState(() => readStorage(STORAGE_KEYS.CART, []));
-  const [isCartOpen, setIsCartOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
+
+  useEffect(() => {
+    LEGACY_ORDERING_STORAGE_KEYS.forEach((key) => {
+      try {
+        localStorage.removeItem(key);
+      } catch (error) {
+        console.warn('Unable to clear legacy ordering data from localStorage.', error);
+      }
+    });
+  }, []);
 
   // Persist changes to localStorage
   useEffect(() => writeStorage(STORAGE_KEYS.MENU, menuItems), [menuItems]);
-  useEffect(() => writeStorage(STORAGE_KEYS.ORDERS, orders), [orders]);
   useEffect(() => writeStorage(STORAGE_KEYS.RESERVATIONS, reservations), [reservations]);
-  useEffect(() => writeStorage(STORAGE_KEYS.CART, cart), [cart]);
 
   // Sync across browser tabs instantaneously
   useEffect(() => {
@@ -65,9 +66,7 @@ export function CafeProvider({ children }) {
       try {
         const parsed = JSON.parse(e.newValue);
         if (e.key === STORAGE_KEYS.MENU) setMenuItems(parsed);
-        if (e.key === STORAGE_KEYS.ORDERS) setOrders(parsed);
         if (e.key === STORAGE_KEYS.RESERVATIONS) setReservations(parsed);
-        if (e.key === STORAGE_KEYS.CART) setCart(parsed);
       } catch {
         // ignore parse errors
       }
@@ -87,109 +86,6 @@ export function CafeProvider({ children }) {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 3600);
   }, []);
-
-  // Cart Actions
-  const addToCart = useCallback(
-    (menuItem) => {
-      const available = menuItem.isAvailable ?? menuItem.available ?? true;
-      if (!available) {
-        addToast(`${menuItem.name} is currently sold out.`, 'error');
-        return;
-      }
-      setCart((prev) => {
-        const existing = prev.find((c) => c.itemId === menuItem.id);
-        if (existing) {
-          return prev.map((c) =>
-            c.itemId === menuItem.id ? { ...c, quantity: c.quantity + 1 } : c
-          );
-        }
-        return [
-          ...prev,
-          {
-            itemId: menuItem.id,
-            name: menuItem.name,
-            price: menuItem.price,
-            image: menuItem.image,
-            quantity: 1,
-            notes: '',
-          },
-        ];
-      });
-      addToast(`Added ${menuItem.name} to your order`);
-    },
-    [addToast]
-  );
-
-  const updateCartQuantity = useCallback((itemId, delta) => {
-    setCart((prev) =>
-      prev
-        .map((c) =>
-          c.itemId === itemId ? { ...c, quantity: c.quantity + delta } : c
-        )
-        .filter((c) => c.quantity > 0)
-    );
-  }, []);
-
-  const updateCartNote = useCallback((itemId, notes) => {
-    setCart((prev) =>
-      prev.map((c) => (c.itemId === itemId ? { ...c, notes } : c))
-    );
-  }, []);
-
-  const removeFromCart = useCallback((itemId) => {
-    setCart((prev) => prev.filter((c) => c.itemId !== itemId));
-  }, []);
-
-  const clearCart = useCallback(() => {
-    setCart([]);
-  }, []);
-
-  // Place Order with Price Snapshot
-  const placeOrder = useCallback(
-    ({ customerName, diningMode, tableNumber }) => {
-      if (cart.length === 0) return null;
-
-      // Always snapshot current price from menuItems (or cart item price)
-      const orderItems = cart.map((cartItem) => {
-        const currentMenuItem = menuItems.find((m) => m.id === cartItem.itemId);
-        const unitPrice = currentMenuItem ? currentMenuItem.price : cartItem.price;
-        return {
-          itemId: cartItem.itemId,
-          name: cartItem.name,
-          priceAtOrder: Number(unitPrice),
-          quantity: cartItem.quantity,
-          notes: cartItem.notes.trim(),
-        };
-      });
-
-      const subtotal = Number(
-        orderItems
-          .reduce((sum, item) => sum + item.priceAtOrder * item.quantity, 0)
-          .toFixed(2)
-      );
-      const tax = Number((subtotal * TAX_RATE).toFixed(2));
-      const total = Number((subtotal + tax).toFixed(2));
-
-      const newOrder = {
-        id: generateOrderId(orders),
-        customerName: customerName.trim() || 'Guest',
-        diningMode,
-        tableNumber: diningMode === 'Dine-In' ? tableNumber.trim() : '',
-        status: 'Pending',
-        createdAt: new Date().toISOString(),
-        items: orderItems,
-        subtotal,
-        tax,
-        total,
-      };
-
-      setOrders((prev) => [newOrder, ...prev]);
-      setCart([]);
-      addToast(`Order ${newOrder.id} placed! Thank you, ${newOrder.customerName}.`);
-      return newOrder;
-    },
-    [cart, menuItems, orders, addToast]
-  );
 
   // Reservation conflict prevention
   const hasReservationConflict = useCallback(
@@ -250,30 +146,12 @@ export function CafeProvider({ children }) {
     [hasReservationConflict, reservations, addToast]
   );
 
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
   const value = {
     menuItems,
-    orders,
     reservations,
-    cart,
-    cartCount,
-    cartSubtotal,
-    isCartOpen,
-    setIsCartOpen,
     toasts,
     addToast,
     dismissToast,
-    addToCart,
-    updateCartQuantity,
-    updateCartNote,
-    removeFromCart,
-    clearCart,
-    placeOrder,
     hasReservationConflict,
     getAlternativeZones,
     createReservation,

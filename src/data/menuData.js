@@ -155,7 +155,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/cold-coffee.jpg",
+    "image": "/images/menu/kitkat-shake.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -170,7 +170,7 @@ export const REAL_MENU_ITEMS = [
       "Veg",
       "Bestseller"
     ],
-    "image": "/images/menu/cold-coffee.jpg",
+    "image": "/images/menu/oreo-shake.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -184,7 +184,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/cold-coffee.jpg",
+    "image": "/images/menu/chocolate-shake.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -199,7 +199,7 @@ export const REAL_MENU_ITEMS = [
       "Veg",
       "Signature"
     ],
-    "image": "/images/menu/brownie-with-ice-cream.jpg",
+    "image": "/images/menu/brownie-shake.png",
     "isAvailable": true,
     "featured": false
   },
@@ -213,7 +213,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/strawberry-shake.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -227,7 +227,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/virgin-mojito.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -241,7 +241,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/green-apple-mojito.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -255,7 +255,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/orange-mojito.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -269,7 +269,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/watermelon-mojito.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -283,7 +283,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/redbull-mojito.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -297,7 +297,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/blue-lagoon.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -311,7 +311,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/deep-blue-sea.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -325,7 +325,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/lemon-crusher.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -339,7 +339,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/watermelon-fizz.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -353,7 +353,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/green-apple-fizz.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -367,7 +367,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/spicy-guava.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -381,7 +381,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/cold-coffee.jpg",
+    "image": "/images/menu/pina-colada.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -395,7 +395,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/fresh-lime-soda.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -409,7 +409,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/packaged-water.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -423,7 +423,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/fountain-drinks.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -437,7 +437,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/can-drinks.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -451,7 +451,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/red-bull.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -465,7 +465,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/flavoured-ice-tea.jpg",
+    "image": "/images/menu/hell.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -479,7 +479,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/clear-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -493,7 +493,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/clear-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -507,7 +507,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/lemon-coriander-soup.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -521,7 +521,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/lemon-coriander-soup.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -535,7 +535,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/hot-and-sour-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -549,7 +549,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/hot-and-sour-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -563,7 +563,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/sweet-corn-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -577,7 +577,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/sweet-corn-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -591,7 +591,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/manchow-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -605,7 +605,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/manchow-soup.jpg",
     "isAvailable": true,
     "featured": false
   },
