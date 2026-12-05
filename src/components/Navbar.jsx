@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ShoppingBag, Menu, X, ShieldCheck } from 'lucide-react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useCafe } from '../context/CafeContext';
 
 export default function Navbar() {
@@ -58,14 +58,6 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-3">
-          <Link
-            to="/admin"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-full border border-[#4A3525]/20 text-[#4A3525] hover:bg-[#F2EAE0] transition-colors"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#B8860B]" />
-            Staff Portal
-          </Link>
-
           <button
             onClick={() => setIsCartOpen(true)}
             className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2C1E16] text-[#FAF6F0] text-sm font-medium hover:bg-[#4A3525] transition-colors shadow-sm cursor-pointer"
@@ -111,14 +103,6 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <Link
-            to="/admin"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-[#4A3525] bg-[#F2EAE0]/70"
-          >
-            <ShieldCheck className="w-4 h-4 text-[#B8860B]" />
-            Staff Portal
-          </Link>
         </div>
       )}
     </header>

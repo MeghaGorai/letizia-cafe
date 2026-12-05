@@ -3,8 +3,6 @@ import {
   INITIAL_MENU_ITEMS,
   INITIAL_ORDERS,
   INITIAL_RESERVATIONS,
-  INITIAL_SHIFTS,
-  INITIAL_STAFF,
   SEATING_ZONES,
 } from '../data/seedData'
 import {
@@ -19,10 +17,7 @@ const STORAGE_KEYS = {
   MENU: 'la_letizia_menu_v6',
   ORDERS: 'la_letizia_orders_v5',
   RESERVATIONS: 'la_letizia_reservations_v5',
-  STAFF: 'la_letizia_staff_v5',
-  SHIFTS: 'la_letizia_shifts_v5',
   CART: 'la_letizia_cart_v5',
-  ROLE: 'la_letizia_staff_role_v5',
 };
 
 function readStorage(key, fallback) {
@@ -53,16 +48,7 @@ export function CafeProvider({ children }) {
   const [reservations, setReservations] = useState(() =>
     readStorage(STORAGE_KEYS.RESERVATIONS, INITIAL_RESERVATIONS)
   );
-  const [staff, setStaff] = useState(() =>
-    readStorage(STORAGE_KEYS.STAFF, INITIAL_STAFF)
-  );
-  const [shifts, setShifts] = useState(() =>
-    readStorage(STORAGE_KEYS.SHIFTS, INITIAL_SHIFTS)
-  );
   const [cart, setCart] = useState(() => readStorage(STORAGE_KEYS.CART, []));
-  const [staffRole, setStaffRole] = useState(() =>
-    readStorage(STORAGE_KEYS.ROLE, null)
-  );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
@@ -70,10 +56,7 @@ export function CafeProvider({ children }) {
   useEffect(() => writeStorage(STORAGE_KEYS.MENU, menuItems), [menuItems]);
   useEffect(() => writeStorage(STORAGE_KEYS.ORDERS, orders), [orders]);
   useEffect(() => writeStorage(STORAGE_KEYS.RESERVATIONS, reservations), [reservations]);
-  useEffect(() => writeStorage(STORAGE_KEYS.STAFF, staff), [staff]);
-  useEffect(() => writeStorage(STORAGE_KEYS.SHIFTS, shifts), [shifts]);
   useEffect(() => writeStorage(STORAGE_KEYS.CART, cart), [cart]);
-  useEffect(() => writeStorage(STORAGE_KEYS.ROLE, staffRole), [staffRole]);
 
   // Sync across browser tabs instantaneously
   useEffect(() => {
@@ -84,8 +67,6 @@ export function CafeProvider({ children }) {
         if (e.key === STORAGE_KEYS.MENU) setMenuItems(parsed);
         if (e.key === STORAGE_KEYS.ORDERS) setOrders(parsed);
         if (e.key === STORAGE_KEYS.RESERVATIONS) setReservations(parsed);
-        if (e.key === STORAGE_KEYS.STAFF) setStaff(parsed);
-        if (e.key === STORAGE_KEYS.SHIFTS) setShifts(parsed);
         if (e.key === STORAGE_KEYS.CART) setCart(parsed);
       } catch {
         // ignore parse errors
@@ -210,78 +191,7 @@ export function CafeProvider({ children }) {
     [cart, menuItems, orders, addToast]
   );
 
-  const advanceOrderStatus = useCallback(
-    (orderId, nextStatus) => {
-      setOrders((prev) =>
-        prev.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
-      );
-      addToast(`Order ${orderId} moved to ${nextStatus}`);
-    },
-    [addToast]
-  );
-
-  // Menu Management
-  const toggleItemAvailability = useCallback(
-    (itemId) => {
-      setMenuItems((prev) =>
-        prev.map((item) => {
-          if (item.id === itemId) {
-            const current = item.isAvailable ?? item.available ?? true;
-            const next = !current;
-            addToast(
-              `${item.name} marked as ${next ? 'Available' : 'Sold Out'}`,
-              next ? 'success' : 'info'
-            );
-            return { ...item, isAvailable: next };
-          }
-          return item;
-        })
-      );
-    },
-    [addToast]
-  );
-
-  const addMenuItem = useCallback(
-    (newItem) => {
-      const created = {
-        ...newItem,
-        id: `ll-${Date.now()}`,
-        price: Number(newItem.price),
-        isVeg: Boolean(newItem.isVeg),
-        dietaryTags: newItem.dietaryTags || [newItem.isVeg ? 'Veg' : 'Non-Veg'],
-        isAvailable: true,
-        featured: Boolean(newItem.featured),
-      };
-      setMenuItems((prev) => [created, ...prev]);
-      addToast(`Added "${created.name}" to the menu`);
-      return created;
-    },
-    [addToast]
-  );
-
-  const updateMenuItem = useCallback(
-    (itemId, updates) => {
-      setMenuItems((prev) =>
-        prev.map((item) =>
-          item.id === itemId
-            ? { ...item, ...updates, price: Number(updates.price ?? item.price) }
-            : item
-        )
-      );
-      addToast('Menu item updated');
-    },
-    [addToast]
-  );
-
-  const deleteMenuItem = useCallback(
-    (itemId) => {
-      setMenuItems((prev) => prev.filter((item) => item.id !== itemId));
-      addToast('Menu item removed', 'info');
-    },
-    [addToast]
-  );
-
-  // Reservation Management & Conflict Prevention
+  // Reservation conflict prevention
   const hasReservationConflict = useCallback(
     (date, timeSlot, seatingZone) => {
       return reservations.some(
@@ -340,76 +250,6 @@ export function CafeProvider({ children }) {
     [hasReservationConflict, reservations, addToast]
   );
 
-  const updateReservationStatus = useCallback(
-    (resId, status) => {
-      setReservations((prev) =>
-        prev.map((r) => (r.id === resId ? { ...r, status } : r))
-      );
-      addToast(`Reservation ${resId} updated to ${status}`);
-    },
-    [addToast]
-  );
-
-  // Staff & Shifts
-  const addStaffMember = useCallback(
-    (member) => {
-      const created = {
-        ...member,
-        id: `staff-${Date.now()}`,
-        hourlyRate: Number(member.hourlyRate),
-      };
-      setStaff((prev) => [...prev, created]);
-      addToast(`${created.name} added to staff directory`);
-    },
-    [addToast]
-  );
-
-  const updateStaffMember = useCallback(
-    (staffId, updates) => {
-      setStaff((prev) =>
-        prev.map((s) =>
-          s.id === staffId
-            ? { ...s, ...updates, hourlyRate: Number(updates.hourlyRate ?? s.hourlyRate) }
-            : s
-        )
-      );
-      addToast('Staff profile updated');
-    },
-    [addToast]
-  );
-
-  const deleteStaffMember = useCallback(
-    (staffId) => {
-      setStaff((prev) => prev.filter((s) => s.id !== staffId));
-      addToast('Staff member removed', 'info');
-    },
-    [addToast]
-  );
-
-  const assignShift = useCallback(
-    (day, shiftType, staffId) => {
-      setShifts((prev) => ({
-        ...prev,
-        [day]: {
-          ...prev[day],
-          [shiftType]: staffId,
-        },
-      }));
-      addToast(`Updated ${day} ${shiftType} shift`);
-    },
-    [addToast]
-  );
-
-  const resetDemoData = useCallback(() => {
-    setMenuItems(INITIAL_MENU_ITEMS);
-    setOrders(INITIAL_ORDERS);
-    setReservations(INITIAL_RESERVATIONS);
-    setStaff(INITIAL_STAFF);
-    setShifts(INITIAL_SHIFTS);
-    setCart([]);
-    addToast('Demo data restored to defaults', 'info');
-  }, [addToast]);
-
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const cartSubtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -420,15 +260,11 @@ export function CafeProvider({ children }) {
     menuItems,
     orders,
     reservations,
-    staff,
-    shifts,
     cart,
     cartCount,
     cartSubtotal,
     isCartOpen,
     setIsCartOpen,
-    staffRole,
-    setStaffRole,
     toasts,
     addToast,
     dismissToast,
@@ -438,20 +274,9 @@ export function CafeProvider({ children }) {
     removeFromCart,
     clearCart,
     placeOrder,
-    advanceOrderStatus,
-    toggleItemAvailability,
-    addMenuItem,
-    updateMenuItem,
-    deleteMenuItem,
     hasReservationConflict,
     getAlternativeZones,
     createReservation,
-    updateReservationStatus,
-    addStaffMember,
-    updateStaffMember,
-    deleteStaffMember,
-    assignShift,
-    resetDemoData,
   };
 
   return <CafeContext.Provider value={value}>{children}</CafeContext.Provider>;

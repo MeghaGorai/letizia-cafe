@@ -119,11 +119,6 @@ export default function Footer() {
                   Live Order &amp; Booking Tracker
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="hover:text-[#C86D51] transition-colors">
-                  Staff &amp; Barista Portal
-                </Link>
-              </li>
             </ul>
           </div>
 
