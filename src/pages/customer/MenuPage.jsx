@@ -16,6 +16,7 @@ export default function MenuPage() {
   const [pageTurnKey, setPageTurnKey] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
   const flipTimerRef = useRef(null);
+  const categoryTabsRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -64,6 +65,17 @@ export default function MenuPage() {
   const safePageIndex = totalPages > 0 ? Math.min(currentPageIndex, totalPages - 1) : 0;
   const activeSection = totalPages > 0 ? groupedSections[safePageIndex] : null;
 
+  useEffect(() => {
+    const activePill = categoryTabsRef.current?.querySelector(
+      '.menu-category-pill[aria-pressed="true"]'
+    );
+    activePill?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [selectedCategory, activeSection?.category]);
+
   const goToPage = (targetIndex, nextCategory) => {
     if (totalPages === 0 || isFlipping) return;
     const clamped = Math.max(0, Math.min(targetIndex, totalPages - 1));
@@ -84,7 +96,12 @@ export default function MenuPage() {
     }
   };
 
-  const handleCategoryClick = (category) => {
+  const handleCategoryClick = (category, event) => {
+    event.currentTarget.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
     if (category === 'All') {
       goToPage(0, 'All');
       return;
@@ -135,7 +152,10 @@ export default function MenuPage() {
         className="bg-[#F2EAE0]/75 rounded-2xl border border-[#B8860B]/15 p-5 sm:p-6 space-y-5 shadow-[0_8px_24px_rgba(44,30,22,0.04)]"
       >
         {/* Category Tabs */}
-        <div className="menu-category-tabs flex items-center gap-2 overflow-x-auto pb-1">
+          <div
+            ref={categoryTabsRef}
+            className="menu-category-tabs flex flex-nowrap items-center gap-2 overflow-x-auto pb-2"
+          >
           {MENU_CATEGORIES.map((category) => {
             const isActive =
               category === 'All'
@@ -143,10 +163,11 @@ export default function MenuPage() {
                 : activeSection?.category === category || selectedCategory === category;
             return (
               <button
+                type="button"
                 key={category}
-                onClick={() => handleCategoryClick(category)}
+                onClick={(event) => handleCategoryClick(category, event)}
                 aria-pressed={isActive}
-                className={`menu-category-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap border border-transparent cursor-pointer ${
+                className={`menu-category-pill shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-transparent cursor-pointer ${
                   isActive
                     ? 'is-active text-[#2C1E16]'
                     : 'text-[#4A3525] hover:bg-[#FAF6F0]/70'
