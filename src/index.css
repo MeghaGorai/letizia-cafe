@@ -460,6 +460,115 @@
   background: #C86D51;
 }
 
+/* Editorial Magazine Page Spread & 3D Page-Turn */
+.magazine-stage {
+  perspective: 1800px;
+  overflow-x: clip;
+}
+
+.magazine-page {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  box-shadow:
+    0 18px 46px rgba(44, 30, 22, 0.08),
+    0 2px 6px rgba(44, 30, 22, 0.04),
+    inset 0 0 0 1px rgba(184, 134, 11, 0.14);
+}
+
+.magazine-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(44, 30, 22, 0.14) 0%,
+    rgba(250, 246, 240, 0.22) 45%,
+    rgba(44, 30, 22, 0.08) 100%
+  );
+}
+
+.magazine-page-turn-next {
+  transform-origin: left center;
+  animation: magazineTurnNext 700ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.magazine-page-turn-next::before {
+  animation: magazineLightSweepNext 700ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.magazine-page-turn-prev {
+  transform-origin: right center;
+  animation: magazineTurnPrev 700ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.magazine-page-turn-prev::before {
+  animation: magazineLightSweepPrev 700ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+@keyframes magazineTurnNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(-16deg) translateX(24px) scale(0.982);
+  }
+  48% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) translateX(0) scale(1);
+  }
+}
+
+@keyframes magazineTurnPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(16deg) translateX(-24px) scale(0.982);
+  }
+  48% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) translateX(0) scale(1);
+  }
+}
+
+@keyframes magazineLightSweepNext {
+  0% {
+    opacity: 0;
+    transform: translateX(35%);
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-35%);
+  }
+}
+
+@keyframes magazineLightSweepPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-35%);
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(35%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -497,9 +606,16 @@
   .menu-card-image,
   .location-pin-pulse::before,
   .location-pin-pulse::after,
-  .reservation-confirmation {
+  .reservation-confirmation,
+  .magazine-page,
+  .magazine-page::before,
+  .magazine-page-turn-next,
+  .magazine-page-turn-next::before,
+  .magazine-page-turn-prev,
+  .magazine-page-turn-prev::before {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
   }
 
   .hero-entrance .hero-title,

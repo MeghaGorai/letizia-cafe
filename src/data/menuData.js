@@ -619,7 +619,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/steam momo veg.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -633,7 +633,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-manchow-soup.jpg",
+    "image": "/images/menu/steam momo non-veg.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -647,7 +647,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/crispy-chilli-baby-corn.jpg",
+    "image": "/images/menu/fried momo veg.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -661,7 +661,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/crispy-chilli-baby-corn.jpg",
+    "image": "/images/menu/fried momo non veg.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -675,7 +675,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/dry-chilli-chicken.jpg",
+    "image": "/images/menu/pan fried momo.jpg",
     "isAvailable": true,
     "featured": false
   },
