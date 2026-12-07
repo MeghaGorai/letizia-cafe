@@ -54,7 +54,7 @@ export default function Navbar() {
               La Letizia Café
             </span>
             <span className="text-[11px] uppercase tracking-[0.18em] text-[#4A3525]/75 font-medium">
-              Coffeehouse &amp; Patisserie
+              CAFE AND RESTRO
             </span>
           </div>
         </Link>
