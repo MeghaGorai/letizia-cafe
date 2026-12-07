@@ -689,7 +689,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/crispy-chilli-potato.jpg",
+    "image": "/images/menu/crispy chilli potato.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -704,7 +704,7 @@ export const REAL_MENU_ITEMS = [
       "Veg",
       "Bestseller"
     ],
-    "image": "/images/menu/crispy-chilli-baby-corn.jpg",
+    "image": "/images/menu/crispy chilli baby corn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -718,7 +718,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/salt and pepper mushroom.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -732,7 +732,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/crispy-chilli-baby-corn.jpg",
+    "image": "/images/menu/salt and pepper us corn.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -760,7 +760,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/chilli mushroom dry.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -774,7 +774,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/dry-chilli-chicken.jpg",
+    "image": "/images/menu/dry chilli chicken.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -788,7 +788,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/dry chilli fish.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -802,7 +802,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/dry-chilli-chicken.jpg",
+    "image": "/images/menu/dry chilli prawn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -816,7 +816,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/crispy-chilli-baby-corn.jpg",
+    "image": "/images/menu/salt amd pepper chicken.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -830,7 +830,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/salt and pepper fish.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -844,7 +844,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/salt and pepper prawn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -872,7 +872,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/butter garlic fish.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -886,7 +886,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-drumsticks.jpg",
+    "image": "/images/menu/crispy chicken with honey sauce.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -901,7 +901,7 @@ export const REAL_MENU_ITEMS = [
       "Non-Veg",
       "Bestseller"
     ],
-    "image": "/images/menu/chicken-drumsticks.jpg",
+    "image": "/images/menu/drumstick.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -915,7 +915,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-drumsticks.jpg",
+    "image": "/images/menu/chicken cheese ball.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -943,7 +943,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/dry-chilli-chicken.jpg",
+    "image": "/images/menu/dry dragon chicken.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -957,7 +957,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/chicken-drumsticks.jpg",
+    "image": "/images/menu/crispy chicken fry.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -971,7 +971,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/dry-chilli-chicken.jpg",
+    "image": "/images/menu/mongolian chicken.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -985,7 +985,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/fish and chips.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -999,7 +999,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/fish finger.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1013,7 +1013,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/pan fried chill fish.avif",
     "isAvailable": true,
     "featured": false
   },
@@ -1027,7 +1027,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/cocktail prawn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1041,7 +1041,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/butter garlic prawn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1055,7 +1055,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/fish-fingers.jpg",
+    "image": "/images/menu/golden fried prawn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1069,7 +1069,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/dry-chilli-chicken.jpg",
+    "image": "/images/menu/hot garlic prawn.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1083,7 +1083,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/mushroom-soup.jpg",
+    "image": "/images/menu/sauteed mushrooms.webp",
     "isAvailable": true,
     "featured": false
   },
@@ -1097,7 +1097,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/crispy-chilli-baby-corn.jpg",
+    "image": "/images/menu/sauteed vegetables.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1111,7 +1111,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/peri-peri-french-fries.jpg",
+    "image": "/images/menu/french fries.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1125,7 +1125,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/peri-peri-french-fries.jpg",
+    "image": "/images/menu/masala fries.jpg",
     "isAvailable": true,
     "featured": false
   },
@@ -1139,7 +1139,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/supreme-cheese-nachos.jpg",
+    "image": "/images/menu/cheese ball.jpg",
     "isAvailable": true,
     "featured": false
   },
