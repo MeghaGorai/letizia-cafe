@@ -6,16 +6,131 @@ import { formatCurrency } from '../../utils/formatters';
 import MenuImage from '../../components/MenuImage';
 import VegBadge from '../../components/VegBadge';
 
+const MENU_ITEMS_PER_PAGE = 4;
+
+function MenuBookBrand() {
+  return (
+    <div className="book-menu-brand">
+      <img src="/images/logo.png" alt="" decoding="async" />
+      <span>La Letizia Café</span>
+    </div>
+  );
+}
+
+function MenuBookPage({ page, side, isLeaf = false }) {
+  if (page.isCover) {
+    return (
+      <aside className={`book-cover-page book-page-${side}`} aria-label="Menu book cover">
+        <MenuBookBrand />
+        <div className="book-left-page-frame">
+          <span className="book-left-page-crest">
+            <BookOpen className="w-7 h-7" />
+          </span>
+          <span className="book-left-page-rule" />
+          <span className="book-left-page-tagline">CAFE AND RESTRO</span>
+        </div>
+      </aside>
+    );
+  }
+
+  return (
+    <section
+      className={`${isLeaf ? 'book-leaf-sheet' : 'magazine-page book-menu-page book-page-' + side}`}
+      aria-label={`Menu page ${page.pageNumber}: ${page.category}`}
+    >
+      <header className="book-menu-page-heading">
+        <MenuBookBrand />
+        <h2 className="magazine-page-heading font-serif font-bold text-[#2C1E16]">
+          {page.category}
+        </h2>
+      </header>
+
+      <div className="book-items-grid">
+        {page.items.map((item) => {
+          const available = item.isAvailable ?? item.available ?? true;
+          const tags = (item.dietaryTags || item.dietary || []).filter(
+            (tag) => tag !== 'Veg' && tag !== 'Non-Veg'
+          );
+          return (
+            <div
+              key={item.id}
+              className={`group menu-item-card bg-[#F2EAE0] rounded-xl border border-[#B8860B]/15 overflow-hidden shadow-[0_4px_12px_rgba(44,30,22,0.04)] flex flex-row ${
+                !available ? 'opacity-80' : 'menu-item-available'
+              }`}
+            >
+              <div className="menu-card-thumbnail relative w-12 h-12 sm:w-[84px] sm:h-[84px] shrink-0 bg-[#F2EAE0] overflow-hidden">
+                <MenuImage
+                  src={item.image}
+                  alt={item.name}
+                  loading="eager"
+                  className={`menu-card-image w-full h-full object-cover ${
+                    available ? 'group-hover:scale-[1.04]' : 'grayscale-[40%]'
+                  }`}
+                />
+                <span className="absolute top-1 left-1 max-w-[42px] sm:max-w-[76px] truncate px-1 py-0.5 rounded-full text-[8px] sm:text-[9px] leading-tight font-semibold bg-[#FAF6F0]/90 text-[#2C1E16] backdrop-blur-xs">
+                  {item.category}
+                </span>
+                {!available && (
+                  <span className="absolute bottom-1 left-1 px-1 py-0.5 rounded-full text-[8px] leading-tight font-semibold bg-[#FAF6F0]/90 text-[#2C1E16]">
+                    Sold Out
+                  </span>
+                )}
+              </div>
+
+              <div className="menu-card-copy min-w-0 flex-1 p-1 sm:p-3">
+                <div className="menu-card-content space-y-1">
+                  <div className="menu-card-title-row flex w-full items-start gap-1">
+                    <div className="menu-card-title flex min-w-0 flex-1 items-start gap-1">
+                      <VegBadge isVeg={item.isVeg} className="mt-0.5" />
+                      <h3 className="min-w-0 font-serif text-[10px] sm:text-base font-semibold text-[#2C1E16] leading-tight">
+                        {item.name}
+                      </h3>
+                    </div>
+                    <span className="menu-card-price ml-auto whitespace-nowrap font-bold text-[9px] sm:text-sm text-[#2C1E16] shrink-0 tabular-nums">
+                      {formatCurrency(item.price)}
+                    </span>
+                  </div>
+                  <p className="menu-item-description text-[9px] sm:text-xs text-[#4A3525]/90 leading-snug">
+                    {item.description}
+                  </p>
+                  {tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`px-1 py-0.5 rounded-md text-[8px] sm:text-[10px] leading-tight font-semibold ${
+                            tag === 'Signature' || tag === 'Bestseller'
+                              ? 'bg-[#C86D51]/20 text-[#2C1E16] border border-[#2C1E16]/20'
+                              : 'bg-[#F2EAE0] text-[#4A3525]'
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <footer className="book-page-number">— {page.pageNumber} —</footer>
+    </section>
+  );
+}
+
 export default function MenuPage() {
   const { menuItems } = useCafe();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedDietary, setSelectedDietary] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [currentPageIndex, setCurrentPageIndex] = useState(0);
+  const [currentSpreadIndex, setCurrentSpreadIndex] = useState(0);
   const [turnDirection, setTurnDirection] = useState('next');
-  const [pageTurnKey, setPageTurnKey] = useState(0);
-  const [isFlipping, setIsFlipping] = useState(false);
+  const [pageTransition, setPageTransition] = useState(null);
   const flipTimerRef = useRef(null);
+  const pageTransitionKeyRef = useRef(0);
+  const currentSpreadIndexRef = useRef(0);
   const categoryTabsRef = useRef(null);
 
   useEffect(() => {
@@ -24,11 +139,18 @@ export default function MenuPage() {
     };
   }, []);
 
+  const completePageTransition = (key) => {
+    if (pageTransitionKeyRef.current !== key) return;
+    if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+    flipTimerRef.current = null;
+    setPageTransition(null);
+  };
+
   const toggleDietary = (tag) => {
     setSelectedDietary((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     );
-    setCurrentPageIndex(0);
+    setCurrentSpreadIndex(0);
   };
 
   const filteredItems = useMemo(() => {
@@ -61,9 +183,61 @@ export default function MenuPage() {
       .filter((section) => section.items.length > 0);
   }, [filteredItems]);
 
-  const totalPages = groupedSections.length;
-  const safePageIndex = totalPages > 0 ? Math.min(currentPageIndex, totalPages - 1) : 0;
-  const activeSection = totalPages > 0 ? groupedSections[safePageIndex] : null;
+  const bookPages = useMemo(
+    () =>
+      groupedSections.flatMap((section) => {
+        const pageCount = Math.ceil(section.items.length / MENU_ITEMS_PER_PAGE);
+        return Array.from({ length: pageCount }, (_, pageIndex) => ({
+          category: section.category,
+          items: section.items.slice(
+            pageIndex * MENU_ITEMS_PER_PAGE,
+            (pageIndex + 1) * MENU_ITEMS_PER_PAGE
+          ),
+        }));
+      }),
+    [groupedSections]
+  );
+
+  const numberedBookPages = useMemo(
+    () => bookPages.map((page, index) => ({ ...page, pageNumber: index + 1 })),
+    [bookPages]
+  );
+  const spreadOffset = numberedBookPages.length % 2;
+  const bookSpreads = useMemo(() => {
+    const pages = spreadOffset
+      ? [{ isCover: true }, ...numberedBookPages]
+      : numberedBookPages;
+    return Array.from({ length: pages.length / 2 }, (_, index) => ({
+      leftPage: pages[index * 2],
+      rightPage: pages[index * 2 + 1],
+    }));
+  }, [numberedBookPages, spreadOffset]);
+
+  const totalPages = bookPages.length;
+  const totalSpreads = bookSpreads.length;
+  const safeSpreadIndex =
+    totalSpreads > 0 ? Math.min(currentSpreadIndex, totalSpreads - 1) : 0;
+  const activeSpread = totalSpreads > 0 ? bookSpreads[safeSpreadIndex] : null;
+  const spreadCategories = [activeSpread?.leftPage, activeSpread?.rightPage].filter(Boolean);
+  const visibleLeftPage =
+    pageTransition && turnDirection === 'next'
+      ? pageTransition.fromSpread.leftPage
+      : activeSpread?.leftPage;
+  const visibleRightPage =
+    pageTransition && turnDirection === 'prev'
+      ? pageTransition.fromSpread.rightPage
+      : activeSpread?.rightPage;
+  const leafFrontPage = pageTransition
+    ? turnDirection === 'next'
+      ? pageTransition.fromSpread.rightPage
+      : pageTransition.fromSpread.leftPage
+    : null;
+  const leafBackPage = pageTransition
+    ? turnDirection === 'next'
+      ? pageTransition.toSpread.leftPage
+      : pageTransition.toSpread.rightPage
+    : null;
+  currentSpreadIndexRef.current = safeSpreadIndex;
 
   useEffect(() => {
     const activePill = categoryTabsRef.current?.querySelector(
@@ -74,25 +248,41 @@ export default function MenuPage() {
       inline: 'center',
       block: 'nearest',
     });
-  }, [selectedCategory, activeSection?.category]);
+  }, [selectedCategory, activeSpread?.leftPage?.category, activeSpread?.rightPage?.category]);
 
-  const goToPage = (targetIndex, nextCategory) => {
-    if (totalPages === 0 || isFlipping) return;
-    const clamped = Math.max(0, Math.min(targetIndex, totalPages - 1));
-    if (clamped !== safePageIndex) {
-      setIsFlipping(true);
+  const goToSpread = (targetIndex, nextCategory) => {
+    if (totalSpreads === 0) return;
+    const clamped = Math.max(0, Math.min(targetIndex, totalSpreads - 1));
+    if (clamped !== safeSpreadIndex) {
       if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
-      flipTimerRef.current = setTimeout(() => {
-        setIsFlipping(false);
-      }, 700);
-      setTurnDirection(clamped > safePageIndex ? 'next' : 'prev');
-      setPageTurnKey((k) => k + 1);
-      setCurrentPageIndex(clamped);
+      flipTimerRef.current = null;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        pageTransitionKeyRef.current += 1;
+        setPageTransition(null);
+      } else {
+        const previousIndex = currentSpreadIndexRef.current;
+        const transitionKey = pageTransitionKeyRef.current + 1;
+        pageTransitionKeyRef.current = transitionKey;
+        setPageTransition({
+          fromSpread: bookSpreads[previousIndex],
+          toSpread: bookSpreads[clamped],
+          key: transitionKey,
+        });
+        flipTimerRef.current = setTimeout(() => {
+          completePageTransition(transitionKey);
+        }, 550);
+        setTurnDirection(clamped > safeSpreadIndex ? 'next' : 'prev');
+      }
+      currentSpreadIndexRef.current = clamped;
+      setCurrentSpreadIndex(clamped);
     }
     if (nextCategory !== undefined) {
       setSelectedCategory(nextCategory);
-    } else if (groupedSections[clamped]) {
-      setSelectedCategory(groupedSections[clamped].category);
+    } else if (bookSpreads[clamped]) {
+      const spread = bookSpreads[clamped];
+      setSelectedCategory(
+        spread.rightPage?.category || spread.leftPage?.category || 'All'
+      );
     }
   };
 
@@ -103,49 +293,31 @@ export default function MenuPage() {
       block: 'nearest',
     });
     if (category === 'All') {
-      goToPage(0, 'All');
+      goToSpread(0, 'All');
       return;
     }
-    const idx = groupedSections.findIndex((s) => s.category === category);
+    const idx = bookPages.findIndex((page) => page.category === category);
     if (idx !== -1) {
-      goToPage(idx, category);
+      goToSpread(Math.floor((idx + spreadOffset) / 2), category);
     } else {
       setSelectedCategory(category);
     }
   };
 
-  const handlePrevPage = () => {
-    if (safePageIndex > 0) {
-      goToPage(safePageIndex - 1);
+  const handlePrevSpread = () => {
+    if (safeSpreadIndex > 0) {
+      goToSpread(safeSpreadIndex - 1);
     }
   };
 
-  const handleNextPage = () => {
-    if (safePageIndex < totalPages - 1) {
-      goToPage(safePageIndex + 1);
+  const handleNextSpread = () => {
+    if (safeSpreadIndex < totalSpreads - 1) {
+      goToSpread(safeSpreadIndex + 1);
     }
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-      {/* Header */}
-      <div
-        data-scroll-reveal
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4"
-      >
-        <div>
-          <p className="editorial-kicker text-xs uppercase tracking-[0.2em] text-[#2C1E16] font-semibold mb-1">
-            La Letizia Café &amp; Restro
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1E16]">
-            Digital Menu
-          </h1>
-          <p className="text-sm text-[#4A3525]/80 mt-1">
-            Cold coffees, charcoal-grilled kebabs, wood-fired pizzas, pastas &amp; desserts.
-          </p>
-        </div>
-      </div>
-
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 space-y-8">
       {/* Filters & Search */}
       <div
         data-scroll-reveal
@@ -160,7 +332,8 @@ export default function MenuPage() {
             const isActive =
               category === 'All'
                 ? selectedCategory === 'All'
-                : activeSection?.category === category || selectedCategory === category;
+                : spreadCategories.some((page) => page.category === category) ||
+                  selectedCategory === category;
             return (
               <button
                 type="button"
@@ -231,7 +404,7 @@ export default function MenuPage() {
               setSelectedCategory('All');
               setSelectedDietary([]);
               setSearchQuery('');
-              setCurrentPageIndex(0);
+              setCurrentSpreadIndex(0);
             }}
             className="px-4 py-2 rounded-full bg-[#FAF6F0] text-[#2C1E16] text-xs font-semibold cursor-pointer"
           >
@@ -239,170 +412,70 @@ export default function MenuPage() {
           </button>
         </div>
       ) : (
-        <div className="magazine-stage">
-          <section
-            key={`${activeSection.category}-${pageTurnKey}`}
-            className={`magazine-page magazine-page-turn-${turnDirection} bg-[#FAF6F0] rounded-3xl border border-[#B8860B]/20 shadow-[0_16px_44px_rgba(44,30,22,0.07)] p-5 sm:p-8 lg:p-10 space-y-8`}
+        <div className="book-spread-layout">
+          <div className="book-spread-navigation">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#4A3525]/75 font-semibold">
+              Spread {safeSpreadIndex + 1} of {totalSpreads}
+            </p>
+            <div className="book-page-navigation flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrevSpread}
+                disabled={safeSpreadIndex === 0}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
+                  safeSpreadIndex === 0
+                    ? 'bg-[#F2EAE0]/60 text-[#4A3525]/40 border-[#B8860B]/10 cursor-not-allowed'
+                    : 'bg-[#F2EAE0] text-[#2C1E16] border-[#B8860B]/25 hover:bg-[#C86D51]/15 cursor-pointer'
+                }`}
+              >
+                <ChevronLeft className="w-4 h-4" />
+                Previous Page
+              </button>
+              <button
+                type="button"
+                onClick={handleNextSpread}
+                disabled={safeSpreadIndex >= totalSpreads - 1}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
+                  safeSpreadIndex >= totalSpreads - 1
+                    ? 'bg-[#F2EAE0]/60 text-[#4A3525]/40 border-[#B8860B]/10 cursor-not-allowed'
+                    : 'bg-[#F2EAE0] text-[#2C1E16] border-[#B8860B]/25 hover:bg-[#C86D51]/15 cursor-pointer'
+                }`}
+              >
+                Next Page
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <div
+            className="magazine-stage book-spread"
+            aria-label={`Spread ${safeSpreadIndex + 1} of ${totalSpreads}`}
           >
-            {/* Magazine Page Header & Top Navigation */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#B8860B]/30 pb-5">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-[#4A3525]/75 font-semibold">
-                  <BookOpen className="w-3.5 h-3.5 text-[#C86D51]" />
-                  <span>
-                    Page {safePageIndex + 1} of {totalPages}
-                  </span>
-                  <span className="text-[#B8860B]/50">•</span>
-                  <span>
-                    {activeSection.items.length}{' '}
-                    {activeSection.items.length === 1 ? 'item' : 'items'}
-                  </span>
+            <MenuBookPage page={visibleLeftPage} side="left" />
+            <MenuBookPage page={visibleRightPage} side="right" />
+            {pageTransition && (
+              <div
+                key={`leaf-${pageTransition.key}`}
+                className={`book-page-leaf book-page-leaf-${turnDirection}`}
+                onAnimationEnd={() => completePageTransition(pageTransition.key)}
+                aria-hidden="true"
+              >
+                <div className={`book-leaf-face book-leaf-front book-leaf-front-${turnDirection}`}>
+                  <MenuBookPage
+                    page={leafFrontPage}
+                    side={turnDirection === 'next' ? 'right' : 'left'}
+                    isLeaf
+                  />
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2C1E16]">
-                  {activeSection.category}
-                </h2>
+                <div className={`book-leaf-face book-leaf-back book-leaf-back-${turnDirection}`}>
+                  <MenuBookPage
+                    page={leafBackPage}
+                    side={turnDirection === 'next' ? 'left' : 'right'}
+                    isLeaf
+                  />
+                </div>
               </div>
-
-              <div className="flex items-center gap-2.5 self-start sm:self-end">
-                <button
-                  type="button"
-                  onClick={handlePrevPage}
-                  disabled={safePageIndex === 0}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
-                    safePageIndex === 0
-                      ? 'bg-[#F2EAE0]/60 text-[#4A3525]/40 border-[#B8860B]/10 cursor-not-allowed'
-                      : 'bg-[#F2EAE0] text-[#2C1E16] border-[#B8860B]/25 hover:bg-[#C86D51]/15 cursor-pointer'
-                  }`}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  Previous Page
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextPage}
-                  disabled={safePageIndex >= totalPages - 1}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
-                    safePageIndex >= totalPages - 1
-                      ? 'bg-[#F2EAE0]/60 text-[#4A3525]/40 border-[#B8860B]/10 cursor-not-allowed'
-                      : 'bg-[#F2EAE0] text-[#2C1E16] border-[#B8860B]/25 hover:bg-[#C86D51]/15 cursor-pointer'
-                  }`}
-                >
-                  Next Page
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Menu Items Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-              {activeSection.items.map((item) => {
-                const available = item.isAvailable ?? item.available ?? true;
-                const tags = (item.dietaryTags || item.dietary || []).filter(
-                  (t) => t !== 'Veg' && t !== 'Non-Veg'
-                );
-                return (
-                  <div
-                    key={item.id}
-                    className={`group menu-item-card bg-[#F2EAE0] rounded-2xl border border-[#B8860B]/15 overflow-hidden shadow-[0_6px_20px_rgba(44,30,22,0.04)] flex flex-col ${
-                      !available
-                        ? 'opacity-80'
-                        : 'menu-item-available'
-                    }`}
-                  >
-                    <div className="relative aspect-[16/9] bg-[#F2EAE0] overflow-hidden">
-                      <MenuImage
-                        src={item.image}
-                        alt={item.name}
-                        className={`menu-card-image w-full h-full object-cover ${
-                          available ? 'group-hover:scale-[1.04]' : 'grayscale-[40%]'
-                        }`}
-                      />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF6F0]/90 text-[#2C1E16] backdrop-blur-xs">
-                        {item.category}
-                      </span>
-                      {!available && (
-                        <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF6F0]/85 text-[#2C1E16]">
-                          Sold Out
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="p-5 sm:p-6">
-                      <div className="space-y-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-start gap-2">
-                            <VegBadge isVeg={item.isVeg} className="mt-1" />
-                            <h3 className="font-serif text-lg font-semibold text-[#2C1E16] leading-snug">
-                              {item.name}
-                            </h3>
-                          </div>
-                          <span className="font-bold text-base text-[#2C1E16] shrink-0 tabular-nums">
-                            {formatCurrency(item.price)}
-                          </span>
-                        </div>
-                        <p className="text-sm text-[#4A3525]/90 leading-relaxed">
-                          {item.description}
-                        </p>
-                        {tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
-                                  tag === 'Signature'
-                                    ? 'bg-[#C86D51]/20 text-[#2C1E16] border border-[#2C1E16]/20'
-                                    : tag === 'Bestseller'
-                                    ? 'bg-[#C86D51]/20 text-[#2C1E16] border border-[#2C1E16]/20'
-                                    : 'bg-[#F2EAE0] text-[#4A3525]'
-                                }`}
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Bottom Magazine Page Footer Navigation */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-[#B8860B]/25">
-              <p className="text-xs uppercase tracking-[0.18em] text-[#4A3525]/70 font-semibold">
-                Page {safePageIndex + 1} of {totalPages} — {activeSection.category}
-              </p>
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handlePrevPage}
-                  disabled={safePageIndex === 0}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
-                    safePageIndex === 0
-                      ? 'bg-[#F2EAE0]/60 text-[#4A3525]/40 border-[#B8860B]/10 cursor-not-allowed'
-                      : 'bg-[#F2EAE0] text-[#2C1E16] border-[#B8860B]/25 hover:bg-[#C86D51]/15 cursor-pointer'
-                  }`}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  Previous Page
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextPage}
-                  disabled={safePageIndex >= totalPages - 1}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
-                    safePageIndex >= totalPages - 1
-                      ? 'bg-[#F2EAE0]/60 text-[#4A3525]/40 border-[#B8860B]/10 cursor-not-allowed'
-                      : 'bg-[#F2EAE0] text-[#2C1E16] border-[#B8860B]/25 hover:bg-[#C86D51]/15 cursor-pointer'
-                  }`}
-                >
-                  Next Page
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </section>
+            )}
+          </div>
         </div>
       )}
     </div>

@@ -18,6 +18,12 @@ const LEGACY_ORDERING_STORAGE_KEYS = [
   'la_letizia_cart_v5',
 ];
 
+const CURRENT_RICE_AND_NOODLES_IMAGES = new Map(
+  INITIAL_MENU_ITEMS
+    .filter((item) => item.category === 'Rice' || item.category === 'Noodles')
+    .map((item) => [item.id, item.image])
+);
+
 function readStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -37,9 +43,16 @@ function writeStorage(key, value) {
 }
 
 export function CafeProvider({ children }) {
-  const [menuItems, setMenuItems] = useState(() =>
-    readStorage(STORAGE_KEYS.MENU, INITIAL_MENU_ITEMS)
-  );
+  const [menuItems, setMenuItems] = useState(() => {
+    const storedMenuItems = readStorage(STORAGE_KEYS.MENU, INITIAL_MENU_ITEMS);
+    return storedMenuItems.map((item) => {
+      if (item.category !== 'Rice' && item.category !== 'Noodles') return item;
+      const currentImage = CURRENT_RICE_AND_NOODLES_IMAGES.get(item.id);
+      return currentImage && item.image !== currentImage
+        ? { ...item, image: currentImage }
+        : item;
+    });
+  });
   const [reservations, setReservations] = useState(() =>
     readStorage(STORAGE_KEYS.RESERVATIONS, INITIAL_RESERVATIONS)
   );

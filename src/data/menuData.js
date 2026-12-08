@@ -1153,7 +1153,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/fried rice veg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1167,7 +1167,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/fried rice egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1181,7 +1181,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/fired rice chicken.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1195,7 +1195,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/fired rice mix.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1209,7 +1209,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/chilli garlic fried rice veg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1223,7 +1223,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/chilli garlic fried rice egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1237,7 +1237,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/chilli garlic fried rice chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1251,7 +1251,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/chilli garlic fried rice mix.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1265,7 +1265,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/scehzwan fried rice veg.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1279,7 +1279,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/schezwan fried rice egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1293,7 +1293,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/scehzwan fried rice chicken.png?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1307,7 +1307,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/scehzwan fried rice mix.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1321,7 +1321,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/machurian fried rice veg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1335,7 +1335,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/manchurian fried rice egg.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1349,7 +1349,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/manchurian fried rice chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1363,7 +1363,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-fried-rice.jpg",
+    "image": "/images/menu/manchurian fried rice mix.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1377,7 +1377,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/hakka noodles veg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1391,7 +1391,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/hakka noodles egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1405,7 +1405,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/hakka noodles chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1419,7 +1419,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/hakka noodles mix.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1433,7 +1433,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/Chili-Garlic-Noodles veg.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1447,7 +1447,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/chilli garlic noodles egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1461,7 +1461,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/chilli garlic noodles chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1475,7 +1475,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/chilli garlic noodles mix.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1489,7 +1489,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/schezwan noodles veg.avif?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1503,7 +1503,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/schezwn noodles egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1517,7 +1517,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/scezwan noodles chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1531,7 +1531,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/schezwan noodles mix.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1545,7 +1545,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/pan fried gravy noodles veg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1559,7 +1559,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/pan fried gravy noodles egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1573,7 +1573,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/pan fried gravy noodles chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1587,7 +1587,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/pan fried gravy noodles mix.webp?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1601,7 +1601,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/cantonese gravy noodles veg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1615,7 +1615,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/cantonese gravy noodles egg.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1629,7 +1629,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/cantonese gravy noodles chicken.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },
@@ -1643,7 +1643,7 @@ export const REAL_MENU_ITEMS = [
     "dietaryTags": [
       "Non-Veg"
     ],
-    "image": "/images/menu/veg-schezwan-noodles.jpg",
+    "image": "/images/menu/cantonese gravy noodles mix.jpg?v=2",
     "isAvailable": true,
     "featured": false
   },

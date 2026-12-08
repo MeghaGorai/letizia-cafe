@@ -2,7 +2,13 @@ import React, { useState } from 'react';
 
 const FALLBACK_IMAGE = '/images/menu/fallback.jpg';
 
-export default function MenuImage({ src, alt, className = '' }) {
+export default function MenuImage({
+  src,
+  alt,
+  className = '',
+  loading = 'lazy',
+  decoding = 'async',
+}) {
   const [imgSrc, setImgSrc] = useState(src || FALLBACK_IMAGE);
   const [loaded, setLoaded] = useState(false);
 
@@ -16,7 +22,8 @@ export default function MenuImage({ src, alt, className = '' }) {
     <img
       src={imgSrc}
       alt={alt}
-      loading="lazy"
+      loading={loading}
+      decoding={decoding}
       onLoad={() => setLoaded(true)}
       onError={handleError}
       className={`${className} transition-opacity duration-300 ${
