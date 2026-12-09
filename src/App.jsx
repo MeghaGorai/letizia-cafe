@@ -6,6 +6,7 @@ import CustomerLayout from './components/CustomerLayout';
 
 import HomePage from './pages/customer/HomePage';
 import MenuPage from './pages/customer/MenuPage';
+import GalleryPage from './pages/customer/GalleryPage';
 import ReservePage from './pages/customer/ReservePage';
 import TrackPage from './pages/customer/TrackPage';
 
@@ -18,6 +19,7 @@ export default function App() {
           <Route element={<CustomerLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/reserve" element={<ReservePage />} />
             <Route path="/track" element={<TrackPage />} />
           </Route>
